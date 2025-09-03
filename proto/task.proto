@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package tasks.v1;
+
+option go_package = "tasks/gen/tasks/v1;taskv1";
+
+message Task {
+  string id = 1;
+  string title = 2;
+  string text = 3;
+  bool completed = 4;
+  int64 created_at = 5;
+}
+
+message AddTaskRequest {
+  string title = 1;
+  string text = 2;
+}
+
+message AddTaskResponse {
+  Task task = 1;
+}
+
+message GetTasksRequest {}
+
+message GetTasksResponse {
+  repeated Task tasks = 1;
+}
+
+service TodoService {
+  rpc AddTask(AddTaskRequest) returns (AddTaskResponse) {}
+  rpc GetTasks(GetTasksRequest) returns (GetTasksResponse) {}
+}
